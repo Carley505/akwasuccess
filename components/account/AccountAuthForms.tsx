@@ -76,6 +76,16 @@ export function MagicLinkLoginForm({
           <p className="font-semibold">Instant Local Sign-In Ready:</p>
           <a
             href={devUrl}
+            onClick={async (e) => {
+              e.preventDefault();
+              setLoading(true);
+              try {
+                await fetch(devUrl, { credentials: "same-origin", redirect: "manual" });
+                window.location.assign(redirectTo.startsWith("/") ? redirectTo : "/account");
+              } catch {
+                window.location.assign(devUrl);
+              }
+            }}
             className="bg-primary text-primary-fg hover:bg-primary-hover inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 font-semibold no-underline"
           >
             Click here to complete sign-in now →

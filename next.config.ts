@@ -13,7 +13,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self' https://plausible.io https://api.paystack.co https://*.ingest.sentry.io",
-  "frame-src https://challenges.cloudflare.com https://checkout.paystack.com https://cal.com https://calendly.com https://player.mux.com https://iframe.mediadelivery.net https://www.youtube-nocookie.com",
+  "frame-src https://challenges.cloudflare.com https://checkout.paystack.com https://cal.com https://calendly.com https://player.mux.com https://iframe.mediadelivery.net https://www.youtube-nocookie.com https://www.youtube.com",
   "media-src 'self' blob: https:",
   "object-src 'none'",
   "base-uri 'self'",

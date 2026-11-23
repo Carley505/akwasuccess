@@ -28,6 +28,8 @@ export const site = {
   ],
   /** Shown in a slim bar above the header when non-empty. */
   announcement: "",
+  /** YouTube video ID for the inline click-to-play founder video facade. */
+  founderVideoId: "xmsDsNXYN4w",
 } as const;
 
 export const disclaimers = {

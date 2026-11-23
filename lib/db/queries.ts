@@ -5,18 +5,25 @@ import { isSampleDataVisible } from "@/content/site";
 import { WOO_SLUG_ALIASES, isWooCommerceConfigured, syncWooProducts } from "@/lib/woocommerce";
 import type { ProductCardData } from "@/components/product/ProductCard";
 
-let initialWooSyncAttempted = false;
+let lastWooSyncAttemptMs = 0;
+const WOO_SYNC_TTL_MS = 60_000;
 
 async function ensureWooCatalogLoaded() {
-  if (initialWooSyncAttempted || !isWooCommerceConfigured()) return;
-  initialWooSyncAttempted = true;
+  if (!isWooCommerceConfigured()) return;
+  const nowMs = Date.now();
+  if (nowMs - lastWooSyncAttemptMs < WOO_SYNC_TTL_MS) return;
+  lastWooSyncAttemptMs = nowMs;
   try {
     const db = await getDb();
     const [row] = await db
-      .select({ count: sql<number>`count(*)::int` })
+      .select({
+        count: sql<number>`count(*)::int`,
+        latestSync: sql<string | null>`max(${s.products.wooSyncedAt})`,
+      })
       .from(s.products)
       .where(isNotNull(s.products.wooId));
-    if ((row?.count ?? 0) === 0) {
+    const latestMs = row?.latestSync ? new Date(row.latestSync).getTime() : 0;
+    if ((row?.count ?? 0) === 0 || !latestMs || nowMs - latestMs > WOO_SYNC_TTL_MS) {
       await syncWooProducts();
     }
   } catch {
@@ -80,7 +87,7 @@ async function attachRatings(products: s.Product[]): Promise<ProductCardData[]> 
   });
 }
 
-export async function getFeaturedProducts(limit = 4): Promise<ProductCardData[]> {
+export async function getFeaturedProducts(limit = 8): Promise<ProductCardData[]> {
   await ensureWooCatalogLoaded();
   const db = await getDb();
   const rows = await db
@@ -93,7 +100,11 @@ export async function getFeaturedProducts(limit = 4): Promise<ProductCardData[]>
         sampleVisibilityClause(),
       ),
     )
-    .orderBy(desc(s.products.popularity), desc(s.products.createdAt))
+    .orderBy(
+      sql`case when ${s.products.cover} is not null then 0 else 1 end`,
+      desc(s.products.popularity),
+      desc(s.products.createdAt),
+    )
     .limit(limit);
   return attachRatings(rows);
 }

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { clearSessionCookie } from "@/lib/auth";
+import { publicRedirectUrl } from "@/lib/utils";
 
 export async function POST(req: NextRequest) {
   await clearSessionCookie();
-  return NextResponse.redirect(new URL("/account", req.url), { status: 303 });
+  return NextResponse.redirect(publicRedirectUrl(req, "/account"), { status: 303 });
 }

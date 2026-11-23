@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BookOpen, CheckCircle2, Compass, HeartHandshake, ShieldCheck } from "lucide-react";
 import { site } from "@/content/site";
 import { PageHeader, Section, SectionHeading } from "@/components/ui/Layout";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LinkButton } from "@/components/ui/Button";
+import { FounderVideo } from "@/components/marketing/FounderVideo";
 
 export const metadata: Metadata = {
   title: "About Akwasuccess & Our Mission",
@@ -68,25 +68,10 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="card bg-surface-2 flex flex-col items-center gap-4 p-6 text-center">
-              <Image
-                src="/brand/logo-original.png"
-                alt="Akwasuccess brand emblem featuring an open green book and rising gold arrow"
-                width={320}
-                height={160}
-                className="h-auto w-56"
-              />
-              <div>
-                <p className="font-serif text-lg font-bold">Founder &amp; Lead Educator</p>
-                <p className="text-muted mt-1 text-sm">
-                  Electrical, Instrumentation &amp; Automation Specialist • Digital Economy Educator
-                </p>
-                <p className="text-muted mt-2 text-xs">
-                  {/* TODO: owner to supply real founder photo and verified credentials */}
-                  [Owner photo &amp; detailed credentials placeholder — see TODO_OWNER.md]
-                </p>
-              </div>
-            </div>
+            <FounderVideo
+              title="Founder & Lead Educator"
+              subtitle="Electrical, Instrumentation & Automation Specialist • Digital Economy Educator"
+            />
           </div>
         </div>
       </Section>

@@ -10,6 +10,7 @@ import { TrustRow } from "@/components/ui/Trust";
 import { CategoryCard } from "@/components/ui/CategoryCard";
 import { BookMockup } from "@/components/product/BookMockup";
 import { ProductCard } from "@/components/product/ProductCard";
+import { FounderVideo } from "@/components/marketing/FounderVideo";
 import { LearningPath } from "@/components/marketing/LearningPath";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 import { Accordion } from "@/components/ui/Accordion";
@@ -27,7 +28,7 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [featured, latestArticles, testimonials] = await Promise.all([
-    getFeaturedProducts(4),
+    getFeaturedProducts(8),
     getArticles({ limit: 3 }),
     getApprovedTestimonials(),
   ]);
@@ -202,19 +203,7 @@ export default async function HomePage() {
       <Section labelledBy="about-snippet-heading">
         <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-4">
-            <div className="card bg-surface-2 flex aspect-[4/3] flex-col items-center justify-center p-5 text-center sm:p-6">
-              <div className="bg-tint text-link mb-3 grid size-16 place-items-center rounded-full font-serif text-2xl font-bold">
-                AS
-              </div>
-              <p className="font-serif text-lg font-bold">Founder, Akwasuccess</p>
-              <p className="text-muted mt-1 text-xs">
-                Technical &amp; Financial Educator • Global Online Platform
-              </p>
-              <p className="text-muted mt-2 text-[11px]">
-                {/* TODO: owner to supply real founder photo */}
-                [Owner photo placeholder — see TODO_OWNER.md]
-              </p>
-            </div>
+            <FounderVideo />
           </div>
 
           <div className="space-y-4 lg:col-span-8">

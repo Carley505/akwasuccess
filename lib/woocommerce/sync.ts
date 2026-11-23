@@ -20,6 +20,15 @@ const WOO_ID_TO_SEED_SLUG: Record<number, string> = {
   146: "consulting-session",
 };
 
+const FEATURED_POPULARITY_BY_WOO_ID: Record<number, number> = {
+  166: 200, // 1st (Left): Complete Short Bitcoin Course
+  152: 190, // 2nd (Middle): Crypto Wealth And Digital Economy
+  168: 180, // 3rd (Right): Cryptocurrency Trading Course
+  151: 150, // The Secret of Genuine Money
+  150: 140, // Applied Electrical Electronics & Instrumentation Automation Technologies
+  117: 130, // Psychology Clinic Health Tips
+};
+
 /**
  * Ensures the 6 content pillar categories exist in WooCommerce and assigns
  * each WooCommerce product to its classified category in WordPress.
@@ -228,7 +237,7 @@ export async function syncWooProducts(opts?: {
       formats,
       pages: existing?.pages ?? seedMatch?.pages ?? null,
       sampleFileKey: existing?.sampleFileKey ?? seedMatch?.sampleFileKey ?? null,
-      popularity: Math.max(existing?.popularity ?? 0, 100 - idx * 4),
+      popularity: FEATURED_POPULARITY_BY_WOO_ID[woo.id] ?? Math.max(0, 100 - idx * 4),
       wooId: woo.id,
       wooDownloads,
       wooSyncedAt: now,

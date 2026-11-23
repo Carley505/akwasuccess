@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { consumeMagicLoginToken, setSessionCookie } from "@/lib/auth";
+import { publicRedirectUrl } from "@/lib/utils";
 import { syncUserWooOrders } from "@/lib/woocommerce";
 
 export async function GET(req: NextRequest) {
@@ -7,7 +8,7 @@ export async function GET(req: NextRequest) {
   const result = token ? await consumeMagicLoginToken(token) : null;
 
   if (!result) {
-    return NextResponse.redirect(new URL("/account?error=expired-link", req.url));
+    return NextResponse.redirect(publicRedirectUrl(req, "/account?error=expired-link"));
   }
 
   await setSessionCookie({
@@ -20,5 +21,5 @@ export async function GET(req: NextRequest) {
   await syncUserWooOrders(result.user).catch(() => {});
 
   const target = result.redirectTo.startsWith("/") ? result.redirectTo : "/account";
-  return NextResponse.redirect(new URL(target, req.url));
+  return NextResponse.redirect(publicRedirectUrl(req, target));
 }

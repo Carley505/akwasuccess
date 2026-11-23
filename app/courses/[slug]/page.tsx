@@ -12,6 +12,7 @@ import { PriceTag } from "@/components/ui/PriceTag";
 import { GuaranteeBadge, PaymentBadges } from "@/components/ui/Trust";
 import { Accordion } from "@/components/ui/Accordion";
 import { DisclaimerBanner } from "@/components/ui/DisclaimerBanner";
+import { BookMockup } from "@/components/product/BookMockup";
 import { ProductBuyActions } from "@/components/product/ProductBuyActions";
 import { LinkButton } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -188,6 +189,17 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
           {/* Sticky buy box */}
           <aside className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="card space-y-5 p-6">
+              <div className="mx-auto max-w-[220px]">
+                <BookMockup
+                  title={product.title}
+                  subtitle={product.subtitle}
+                  categorySlug={product.categorySlug}
+                  type={product.type}
+                  cover={product.cover}
+                  priority
+                />
+              </div>
+
               <div className="flex items-baseline justify-between gap-2">
                 <PriceTag
                   amountCents={price}

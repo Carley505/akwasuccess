@@ -67,6 +67,44 @@ export function absoluteUrl(path = "/") {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
-        : "http://localhost:3000");
+        : "https://akwasuccess.com");
   return new URL(path, base).toString();
+}
+
+/**
+ * Resolves a safe public redirect URL for route handlers behind reverse proxies
+ * (e.g. Hostinger containers bound to 0.0.0.0:3000 where `req.url` contains `0.0.0.0:3000`).
+ */
+export function publicRedirectUrl(req: { headers: Headers; url: string }, targetPath: string): URL {
+  const cleanTarget = targetPath.startsWith("/") ? targetPath : `/${targetPath}`;
+  const forwardedHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const hostHeader = req.headers.get("host")?.split(",")[0]?.trim();
+  const candidateHost = forwardedHost || hostHeader || "";
+
+  const isInternalBindHost =
+    !candidateHost ||
+    candidateHost.startsWith("0.0.0.0") ||
+    candidateHost.startsWith("127.0.0.1");
+
+  if (!isInternalBindHost) {
+    const proto =
+      req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+      (candidateHost.startsWith("localhost") ? "http" : "https");
+    return new URL(cleanTarget, `${proto}://${candidateHost}`);
+  }
+
+  try {
+    const parsedReq = new URL(req.url);
+    if (
+      parsedReq.hostname &&
+      parsedReq.hostname !== "0.0.0.0" &&
+      parsedReq.hostname !== "127.0.0.1"
+    ) {
+      return new URL(cleanTarget, parsedReq.origin);
+    }
+  } catch {
+    // fall through
+  }
+
+  return new URL(absoluteUrl(cleanTarget));
 }
