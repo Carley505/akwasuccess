@@ -48,9 +48,9 @@ export default async function HomePage() {
               Learn practical skills for money, technology and life.
             </h1>
             <p className="text-muted max-w-xl text-base sm:text-lg">
-              Beginner-friendly eBooks, courses, tutorials and one-on-one consulting on
-              cryptocurrency, personal finance, electrical &amp; automation skills, and everyday
-              wellbeing.
+              Welcome to <strong>Akwasuccess</strong> (<strong>Akwa Success</strong>) — beginner-friendly
+              eBooks, courses, tutorials and one-on-one consulting on cryptocurrency, personal
+              finance, electrical &amp; automation skills, and everyday wellbeing.
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">

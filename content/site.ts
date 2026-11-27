@@ -4,10 +4,31 @@
  */
 export const site = {
   name: "Akwasuccess",
+  alternateNames: [
+    "Akwa Success",
+    "Akwasuccess.com",
+    "Akwa",
+    "Akwa Success Academy",
+    "Akwa Success Education",
+  ],
   tagline: "Learn, Build, Understand & Grow",
   supportingLine: "Practical knowledge on finance, the digital economy, and technology.",
   description:
-    "eBooks, courses, tutorials and consulting on cryptocurrency, financial education, technical skills and personal wellbeing. Learn from anywhere in the world, pay securely by card in US dollars.",
+    "Akwasuccess (Akwa Success — akwasuccess.com): eBooks, courses, tutorials and consulting on cryptocurrency, financial education, electrical & automation skills, and personal wellbeing. Learn from anywhere in the world, pay securely by card in US dollars.",
+  keywords: [
+    "Akwasuccess",
+    "Akwa Success",
+    "Akwa",
+    "akwasuccess.com",
+    "Akwa eBooks",
+    "Akwa courses",
+    "Akwa consulting",
+    "cryptocurrency for beginners",
+    "financial literacy eBooks",
+    "electrical and automation tutorials",
+    "industrial automation PLC training",
+    "personal development guides",
+  ],
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.NODE_ENV === "production" ? "https://akwasuccess.com" : "http://localhost:3000"),

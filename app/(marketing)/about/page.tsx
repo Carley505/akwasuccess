@@ -7,9 +7,9 @@ import { LinkButton } from "@/components/ui/Button";
 import { FounderVideo } from "@/components/marketing/FounderVideo";
 
 export const metadata: Metadata = {
-  title: "About Akwasuccess & Our Mission",
+  title: "About Akwasuccess (Akwa Success) & Our Mission",
   description:
-    "Learn about Akwasuccess, our founder, and our mission to share practical knowledge on finance, the digital economy, and technology.",
+    "Learn about Akwasuccess (Akwa Success — akwasuccess.com), our founder, and our mission to share practical knowledge on finance, the digital economy, and technology.",
   alternates: { canonical: "/about" },
 };
 
@@ -50,7 +50,8 @@ export default function AboutPage() {
           <div className="prose-site lg:col-span-7">
             <h2 id="mission-heading">Why Akwasuccess exists</h2>
             <p>
-              <strong>{site.name}</strong> (*{site.tagline}*) is an education and
+              <strong>{site.name}</strong> (also known as <strong>Akwa Success</strong> •{" "}
+              <em>{site.tagline}</em>) is an education and
               services platform dedicated to helping learners around the world build practical
               skills in finance, the digital economy, technology, and everyday wellbeing.
             </p>

@@ -23,20 +23,32 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  applicationName: "Akwasuccess (Akwa Success)",
   title: {
-    default: `${site.name}: ${site.tagline}`,
-    template: `%s | ${site.name}`,
+    default: `${site.name} (Akwa Success): ${site.tagline}`,
+    template: `%s | ${site.name} (Akwa Success)`,
   },
   description: site.description,
+  keywords: [...site.keywords],
+  authors: [{ name: "Akwasuccess (Akwa Success)", url: site.url }],
+  creator: "Akwasuccess (Akwa Success)",
+  publisher: "Akwasuccess",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: site.name,
+    siteName: "Akwasuccess (Akwa Success)",
   },
   twitter: {
     card: "summary_large_image",
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -84,16 +96,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data={[
             {
               "@context": "https://schema.org",
-              "@type": "Organization",
+              "@type": "EducationalOrganization",
+              "@id": `${site.url}/#organization`,
               name: site.name,
+              alternateName: [...site.alternateNames],
               url: site.url,
               email: site.email,
+              description: site.description,
+              logo: absoluteUrl("/brand/logo-original.png"),
+              knowsAbout: [
+                "Cryptocurrency Education",
+                "Personal Finance & Wealth Literacy",
+                "Electrical, Electronics & Instrumentation Engineering",
+                "Industrial Automation & PLC Systems",
+                "Personal Development & Wellbeing",
+              ],
+              ...(site.socials.some((s) => Boolean(s.href))
+                ? { sameAs: site.socials.filter((s) => Boolean(s.href)).map((s) => s.href) }
+                : {}),
             },
             {
               "@context": "https://schema.org",
               "@type": "WebSite",
+              "@id": `${site.url}/#website`,
               name: site.name,
+              alternateName: [...site.alternateNames],
               url: site.url,
+              publisher: { "@id": `${site.url}/#organization` },
               potentialAction: {
                 "@type": "SearchAction",
                 target: `${absoluteUrl("/shop")}?q={search_term_string}`,
