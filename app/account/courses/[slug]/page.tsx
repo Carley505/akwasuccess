@@ -11,6 +11,7 @@ import { CoursePlayerClient } from "@/components/courses/CoursePlayerClient";
 
 export const metadata: Metadata = {
   title: "Course & Resource Access Player",
+  robots: { index: false, follow: false },
 };
 
 type Params = Promise<{ slug: string }>;

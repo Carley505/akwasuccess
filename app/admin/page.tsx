@@ -9,6 +9,7 @@ import { AdminClient } from "@/components/admin/AdminClient";
 
 export const metadata: Metadata = {
   title: "Owner Admin Panel",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminPage() {

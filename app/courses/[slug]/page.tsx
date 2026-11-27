@@ -27,11 +27,33 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getCourseBySlug(slug);
-  if (!data) return { title: "Course not found" };
+  if (!data) return { title: "Course not found", robots: { index: false, follow: false } };
+  const title = data.product.seoTitle || data.product.title;
+  const description =
+    data.product.seoDescription || data.product.subtitle || data.product.description.slice(0, 150);
+  const coverImage = data.product.cover?.url
+    ? data.product.cover.url.startsWith("http")
+      ? data.product.cover.url
+      : absoluteUrl(data.product.cover.url)
+    : undefined;
   return {
-    title: data.product.title,
-    description: data.product.subtitle || data.product.description.slice(0, 150),
+    title,
+    description,
     alternates: { canonical: `/courses/${data.product.slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `/courses/${data.product.slug}`,
+      ...(coverImage
+        ? { images: [{ url: coverImage, alt: data.product.cover?.alt || data.product.title }] }
+        : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(coverImage ? { images: [coverImage] } : {}),
+    },
   };
 }
 

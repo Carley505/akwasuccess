@@ -21,6 +21,7 @@ import { learningPaths } from "@/content/paths";
 
 export const metadata: Metadata = {
   title: "Order Confirmation & 4-Hour Timed Downloads",
+  robots: { index: false, follow: false },
 };
 
 type Params = Promise<{ id: string }>;

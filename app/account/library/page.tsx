@@ -16,6 +16,7 @@ import {
 
 export const metadata: Metadata = {
   title: "My Digital Library",
+  robots: { index: false, follow: false },
 };
 
 export default async function AccountLibraryPage() {

@@ -8,7 +8,9 @@ export const site = {
   supportingLine: "Practical knowledge on finance, the digital economy, and technology.",
   description:
     "eBooks, courses, tutorials and consulting on cryptocurrency, financial education, technical skills and personal wellbeing. Learn from anywhere in the world, pay securely by card in US dollars.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NODE_ENV === "production" ? "https://akwasuccess.com" : "http://localhost:3000"),
   locale: "en",
   /** All prices are stored and charged in US dollars (integer cents). */
   currency: "USD",

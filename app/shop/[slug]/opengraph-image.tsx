@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getCategory } from "@/content/categories";
 import { seedProducts } from "@/content/products";
+import { getProductBySlug } from "@/lib/db/queries";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -12,12 +13,13 @@ export default async function ProductOgImage({
 }) {
   const { slug } = await params;
   const cat = getCategory(slug);
-  const prod = seedProducts.find((p) => p.slug === slug);
+  const dbData = !cat ? await getProductBySlug(slug).catch(() => null) : null;
+  const prod = dbData?.product ?? seedProducts.find((p) => p.slug === slug);
 
   const title = cat ? cat.name : (prod?.title ?? "Akwasuccess Guide");
   const subtitle = cat
     ? cat.description
-    : (prod?.subtitle ?? "Practical knowledge on finance, the digital economy, and technology.");
+    : (prod?.subtitle || prod?.description?.slice(0, 140) || "Practical knowledge on finance, the digital economy, and technology.");
 
   return new ImageResponse(
     (

@@ -34,20 +34,51 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const cat = getCategory(slug);
   if (cat) {
+    const title = `${cat.name} eBooks & Courses`;
     return {
-      title: `${cat.name} eBooks & Courses`,
+      title,
       description: cat.description,
       alternates: { canonical: `/shop/${cat.slug}` },
+      openGraph: {
+        title,
+        description: cat.description,
+        url: `/shop/${cat.slug}`,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description: cat.description,
+      },
     };
   }
 
   const data = await getProductBySlug(slug);
-  if (!data) return { title: "Product not found" };
+  if (!data) return { title: "Product not found", robots: { index: false, follow: false } };
   const { product } = data;
+  const title = product.seoTitle || product.title;
+  const description = product.seoDescription || product.subtitle || product.description.slice(0, 150);
+  const coverImage = product.cover?.url
+    ? product.cover.url.startsWith("http")
+      ? product.cover.url
+      : absoluteUrl(product.cover.url)
+    : undefined;
+
   return {
-    title: product.seoTitle || product.title,
-    description: product.seoDescription || product.subtitle || product.description.slice(0, 150),
+    title,
+    description,
     alternates: { canonical: `/shop/${product.slug}` },
+    openGraph: {
+      title,
+      description,
+      url: `/shop/${product.slug}`,
+      ...(coverImage ? { images: [{ url: coverImage, alt: product.cover?.alt || product.title }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(coverImage ? { images: [coverImage] } : {}),
+    },
   };
 }
 
@@ -528,6 +559,11 @@ export default async function ShopCategoryOrProductPage({
           description: product.description,
           sku: product.slug,
           url: absoluteUrl(`/shop/${product.slug}`),
+          image: product.cover?.url
+            ? product.cover.url.startsWith("http")
+              ? product.cover.url
+              : absoluteUrl(product.cover.url)
+            : absoluteUrl(`/shop/${product.slug}/opengraph-image`),
           brand: { "@type": "Brand", name: "Akwasuccess" },
           offers: {
             "@type": "Offer",

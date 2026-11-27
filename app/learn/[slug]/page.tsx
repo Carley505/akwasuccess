@@ -38,11 +38,27 @@ function extractHeadings(markdown: string): { id: string; text: string }[] {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getArticleBySlug(slug);
-  if (!data) return { title: "Article not found" };
+  if (!data) return { title: "Article not found", robots: { index: false, follow: false } };
+  const title = data.article.seoTitle || data.article.title;
+  const description = data.article.seoDescription || data.article.excerpt;
   return {
-    title: data.article.seoTitle || data.article.title,
-    description: data.article.seoDescription || data.article.excerpt,
+    title,
+    description,
     alternates: { canonical: `/learn/${data.article.slug}` },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/learn/${data.article.slug}`,
+      publishedTime: data.article.publishedAt?.toISOString(),
+      modifiedTime: data.article.updatedAt.toISOString(),
+      authors: [data.article.author],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 

@@ -18,6 +18,7 @@ import { formatDate, formatMoney } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "My Account & Library",
+  robots: { index: false, follow: false },
 };
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
