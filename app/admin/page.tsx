@@ -13,7 +13,11 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   const user = await getSessionUser();
-  const adminEmail = process.env.ADMIN_EMAIL ?? "callistusngeywa001@gmail.com";
+  const rawAdminEmail = process.env.ADMIN_EMAIL?.trim();
+  const adminEmail =
+    rawAdminEmail && !rawAdminEmail.toLowerCase().endsWith("@gmail.com")
+      ? rawAdminEmail
+      : "info@akwasuccess.com";
 
   if (!user || user.role !== "admin") {
     return (

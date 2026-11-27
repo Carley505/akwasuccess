@@ -13,7 +13,12 @@ export const site = {
   /** All prices are stored and charged in US dollars (integer cents). */
   currency: "USD",
   location: "Online, serving learners worldwide",
-  email: (process.env.NEXT_PUBLIC_CONTACT_EMAIL || "akwasuccess2026@gmail.com").trim(),
+  email: (
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL &&
+    process.env.NEXT_PUBLIC_CONTACT_EMAIL.trim().toLowerCase() !== "akwasuccess2026@gmail.com"
+      ? process.env.NEXT_PUBLIC_CONTACT_EMAIL
+      : "info@akwasuccess.com"
+  ).trim(),
   /** International format, digits only (no "+"). Empty hides the WhatsApp button. */
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2347035714013").replace(/[^0-9]/g, ""),
   workingHours: "Monday to Friday, 08:00 to 17:00 UTC",

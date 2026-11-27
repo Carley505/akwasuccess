@@ -69,8 +69,8 @@ export async function sendEmail(msg: EmailMessage) {
   const apiKey = process.env.EMAIL_API_KEY;
   if (!apiKey) {
     // When EMAIL_API_KEY is not configured yet, relay via the activated FormSubmit
-    // endpoint for akwasuccess2026@gmail.com (including _cc when sending to a subscriber/buyer).
-    const ownerEmail = site.email || "akwasuccess2026@gmail.com";
+    // endpoint for info@akwasuccess.com (including _cc when sending to a subscriber/buyer).
+    const ownerEmail = site.email || "info@akwasuccess.com";
     const recipient = msg.to.trim();
     const isToOwner = recipient.toLowerCase() === ownerEmail.toLowerCase();
     try {

@@ -163,7 +163,7 @@ export async function seed(db: Database, opts: SeedOptions = { sample: false }) 
   // Admin users (owner) from env + default owner emails.
   const adminEmails = Array.from(
     new Set(
-      ["callistusngeywa001@gmail.com", "owner@akwasuccess.com", ...(process.env.ADMIN_EMAIL ?? "").split(",")]
+      ["info@akwasuccess.com", "owner@akwasuccess.com", "callistusngeywa001@gmail.com", ...(process.env.ADMIN_EMAIL ?? "").split(",")]
         .map((e) => e.toLowerCase().trim())
         .filter(Boolean),
     ),

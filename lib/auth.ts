@@ -71,9 +71,10 @@ export async function getSessionUser(): Promise<s.User | null> {
 }
 
 const DEFAULT_ADMIN_EMAILS = [
+  "info@akwasuccess.com",
+  "owner@akwasuccess.com",
   "callistusngeywa001@gmail.com",
   "callistusngeywa@gmail.com",
-  "owner@akwasuccess.com",
 ];
 
 export function isAdminEmail(email: string): boolean {
