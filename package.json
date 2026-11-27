@@ -38,7 +38,7 @@
     "gray-matter": "^4.0.3",
     "jose": "^6.2.14",
     "lucide-react": "^1.66.0",
-    "next": "^16.4.3",
+    "next": "^16.4.5",
     "pdf-lib": "^1.17.1",
     "postgres": "^4.0.0",
     "react": "^19.3.1",
@@ -58,7 +58,7 @@
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.3",
+    "eslint-config-next": "^16.4.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "postcss": "^8.5.32",
@@ -69,5 +69,9 @@
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "esbuild": "^0.25.0",
+    "minimatch": "^11.0.1"
   }
 }
