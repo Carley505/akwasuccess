@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { BookOpen, Clock, FileDown, LogOut, Shield } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getDb, schema as s } from "@/lib/db";
@@ -54,8 +54,13 @@ export default async function AccountPage({
     );
   }
 
-  // Sync any orders (including past guest checkouts) from WooCommerce for this user
-  await syncUserWooOrders(user).catch(() => {});
+  // Sync any orders (including past guest checkouts) from WooCommerce for this user.
+  // Block only on initial link when wooCustomerId is missing; otherwise refresh in the background.
+  if (!user.wooCustomerId) {
+    await syncUserWooOrders(user).catch(() => {});
+  } else {
+    void syncUserWooOrders(user).catch(() => {});
+  }
 
   const db = await getDb();
   const [ents, userOrders] = await Promise.all([
@@ -71,6 +76,23 @@ export default async function AccountPage({
       .orderBy(desc(s.orders.createdAt)),
   ]);
 
+  const entProductIds = Array.from(new Set(ents.map((e) => e.productId)));
+  const [entProducts, entFiles] =
+    entProductIds.length > 0
+      ? await Promise.all([
+          db.select().from(s.products).where(inArray(s.products.id, entProductIds)),
+          db.select().from(s.productFiles).where(inArray(s.productFiles.productId, entProductIds)),
+        ])
+      : [[], []];
+
+  const productById = new Map(entProducts.map((p) => [p.id, p]));
+  const fileByProductId = new Map<string, s.ProductFile>();
+  for (const f of entFiles) {
+    if (!fileByProductId.has(f.productId)) {
+      fileByProductId.set(f.productId, f);
+    }
+  }
+
   const libraryItems: {
     entitlementId: string;
     product: s.Product;
@@ -79,12 +101,9 @@ export default async function AccountPage({
   }[] = [];
 
   for (const ent of ents) {
-    const [prod] = await db.select().from(s.products).where(eq(s.products.id, ent.productId));
+    const prod = productById.get(ent.productId);
     if (!prod) continue;
-    const [file] = await db
-      .select()
-      .from(s.productFiles)
-      .where(eq(s.productFiles.productId, prod.id));
+    const file = fileByProductId.get(prod.id);
 
     const token = file
       ? await createSignedDownloadToken({

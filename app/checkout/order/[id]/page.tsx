@@ -31,8 +31,10 @@ export default async function OrderConfirmationPage({ params }: { params: Params
   const [order] = await db.select().from(s.orders).where(eq(s.orders.id, id));
   if (!order) notFound();
 
-  const sessionUser = await getSessionUser();
-  const items = await db.select().from(s.orderItems).where(eq(s.orderItems.orderId, order.id));
+  const [sessionUser, items] = await Promise.all([
+    getSessionUser(),
+    db.select().from(s.orderItems).where(eq(s.orderItems.orderId, order.id)),
+  ]);
 
   // Fetch entitlements + generate fresh 4-hour signed download links
   const downloads: {
@@ -45,32 +47,45 @@ export default async function OrderConfirmationPage({ params }: { params: Params
   }[] = [];
 
   if (order.status === "paid" && order.userId) {
-    const ents = await db
-      .select()
-      .from(s.entitlements)
-      .where(eq(s.entitlements.userId, order.userId));
-
     const orderProductIds = new Set(items.map((i) => i.productId));
-    const prods =
+    const [ents, prods] = await Promise.all([
+      db.select().from(s.entitlements).where(eq(s.entitlements.userId, order.userId)),
       orderProductIds.size > 0
-        ? await db
+        ? db
             .select()
             .from(s.products)
             .where(inArray(s.products.id, Array.from(orderProductIds)))
-        : [];
+        : Promise.resolve([] as s.Product[]),
+    ]);
+
     for (const p of prods) {
       for (const childId of p.bundleItems ?? []) {
         orderProductIds.add(childId);
       }
     }
 
-    for (const ent of ents) {
-      if (!orderProductIds.has(ent.productId)) continue;
-      const [prod] = await db.select().from(s.products).where(eq(s.products.id, ent.productId));
-      const [file] = await db
-        .select()
-        .from(s.productFiles)
-        .where(eq(s.productFiles.productId, ent.productId));
+    const matchingEnts = ents.filter((ent) => orderProductIds.has(ent.productId));
+    const targetProdIds = Array.from(new Set(matchingEnts.map((ent) => ent.productId)));
+
+    const [allTargetProds, allTargetFiles] =
+      targetProdIds.length > 0
+        ? await Promise.all([
+            db.select().from(s.products).where(inArray(s.products.id, targetProdIds)),
+            db.select().from(s.productFiles).where(inArray(s.productFiles.productId, targetProdIds)),
+          ])
+        : [[], []];
+
+    const prodById = new Map(allTargetProds.map((p) => [p.id, p]));
+    const fileByProdId = new Map<string, s.ProductFile>();
+    for (const f of allTargetFiles) {
+      if (!fileByProdId.has(f.productId)) {
+        fileByProdId.set(f.productId, f);
+      }
+    }
+
+    for (const ent of matchingEnts) {
+      const prod = prodById.get(ent.productId);
+      const file = fileByProdId.get(ent.productId);
 
       if (prod) {
         const token = file

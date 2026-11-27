@@ -52,8 +52,7 @@ export function BookMockup({
           priority={priority}
           unoptimized={
             resolvedCoverUrl.startsWith("/api/uploads/") ||
-            resolvedCoverUrl.startsWith("data:") ||
-            resolvedCoverUrl.includes("/wp-content/")
+            resolvedCoverUrl.startsWith("data:")
           }
           sizes="(max-width: 640px) 70vw, (max-width: 1024px) 40vw, 280px"
           className="h-full w-full object-cover"

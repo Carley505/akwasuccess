@@ -5,6 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { and, eq, lt } from "drizzle-orm";
 import { getSessionUser, findOrCreateUser } from "@/lib/auth";
 import { getDb, schema as s } from "@/lib/db";
+import { invalidateCatalogCache } from "@/lib/db/queries";
 import { sendEmail } from "@/lib/email";
 import { syncWooProducts } from "@/lib/woocommerce";
 import { absoluteUrl, dollarsToCents } from "@/lib/utils";
@@ -47,6 +48,7 @@ export async function POST(req: NextRequest) {
   if (action === "sync-woocommerce") {
     try {
       const res = await syncWooProducts({ pushCategoriesToWoo: true });
+      invalidateCatalogCache();
       revalidatePath("/");
       revalidatePath("/shop");
       revalidatePath("/shop/[slug]", "page");
@@ -261,6 +263,7 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    invalidateCatalogCache();
     revalidatePath("/", "layout");
     return NextResponse.json({ message: `Saved product "${title}".` });
   }
@@ -277,6 +280,7 @@ export async function POST(req: NextRequest) {
       entity: "product",
       entityId: productId,
     });
+    invalidateCatalogCache();
     revalidatePath("/", "layout");
     return NextResponse.json({ message: "Product deleted from store." });
   }
@@ -317,6 +321,7 @@ export async function POST(req: NextRequest) {
       data: { slug },
     });
 
+    invalidateCatalogCache();
     revalidatePath("/", "layout");
     return NextResponse.json({ message: `Saved article "${title}".` });
   }
@@ -371,6 +376,8 @@ export async function POST(req: NextRequest) {
     const id = String(body.id ?? "");
     const status = body.status === "approved" ? "approved" : "rejected";
     await db.update(s.reviews).set({ status }).where(eq(s.reviews.id, id));
+    invalidateCatalogCache();
+    revalidatePath("/", "layout");
     return NextResponse.json({ message: `Review ${status}.` });
   }
 
@@ -378,6 +385,8 @@ export async function POST(req: NextRequest) {
     const id = String(body.id ?? "");
     const status = body.status === "approved" ? "approved" : "rejected";
     await db.update(s.testimonials).set({ status }).where(eq(s.testimonials.id, id));
+    invalidateCatalogCache();
+    revalidatePath("/", "layout");
     return NextResponse.json({ message: `Story ${status}.` });
   }
 

@@ -36,26 +36,40 @@ function getBasicAuthHeader(): string {
   return `Basic ${Buffer.from(`${key}:${secret}`).toString("base64")}`;
 }
 
+let preferredWooBaseUrl: string | null = null;
+
 function getAlternateWooUrls(urlStr: string): string[] {
   const matchedBase = FALLBACK_WOO_URLS.find((base) => urlStr.startsWith(base));
   if (!matchedBase) return [];
-  return FALLBACK_WOO_URLS.filter((base) => base !== matchedBase).map((base) =>
-    urlStr.replace(matchedBase, base),
-  );
+  const candidates = FALLBACK_WOO_URLS.filter((base) => base !== matchedBase);
+  if (preferredWooBaseUrl && candidates.includes(preferredWooBaseUrl)) {
+    candidates.sort((a, b) => (a === preferredWooBaseUrl ? -1 : b === preferredWooBaseUrl ? 1 : 0));
+  }
+  return candidates.map((base) => urlStr.replace(matchedBase, base));
 }
 
 async function fetchWithSubdomainFallback(
   urlStr: string,
   init: RequestInit,
 ): Promise<Response> {
-  const alternates = getAlternateWooUrls(urlStr);
+  const matchedBase = FALLBACK_WOO_URLS.find((base) => urlStr.startsWith(base));
+  const primaryUrl =
+    matchedBase && preferredWooBaseUrl && preferredWooBaseUrl !== matchedBase
+      ? urlStr.replace(matchedBase, preferredWooBaseUrl)
+      : urlStr;
+  const alternates = getAlternateWooUrls(primaryUrl);
+
   try {
-    const res = await fetch(urlStr, init);
+    const res = await fetch(primaryUrl, init);
     if (res.status === 404 && alternates.length > 0) {
       for (const alt of alternates) {
         try {
           const altRes = await fetch(alt, init);
-          if (altRes.status !== 404) return altRes;
+          if (altRes.status !== 404) {
+            const workingBase = FALLBACK_WOO_URLS.find((base) => alt.startsWith(base));
+            if (workingBase) preferredWooBaseUrl = workingBase;
+            return altRes;
+          }
         } catch {
           // try next alternate
         }
@@ -65,7 +79,10 @@ async function fetchWithSubdomainFallback(
   } catch (err) {
     for (const alt of alternates) {
       try {
-        return await fetch(alt, init);
+        const altRes = await fetch(alt, init);
+        const workingBase = FALLBACK_WOO_URLS.find((base) => alt.startsWith(base));
+        if (workingBase) preferredWooBaseUrl = workingBase;
+        return altRes;
       } catch {
         // try next alternate
       }

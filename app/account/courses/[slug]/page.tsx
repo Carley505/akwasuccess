@@ -42,25 +42,26 @@ export default async function CoursePlayerPage({
 
   if (user) {
     if (user.role === "admin") hasFullAccess = true;
-    const [ent] = await db
-      .select()
-      .from(s.entitlements)
-      .where(
-        and(
-          eq(s.entitlements.userId, user.id),
-          eq(s.entitlements.productId, data.product.id),
-          isNull(s.entitlements.revokedAt),
+    const [[ent], progRows] = await Promise.all([
+      db
+        .select()
+        .from(s.entitlements)
+        .where(
+          and(
+            eq(s.entitlements.userId, user.id),
+            eq(s.entitlements.productId, data.product.id),
+            isNull(s.entitlements.revokedAt),
+          ),
         ),
-      );
+      db
+        .select()
+        .from(s.progress)
+        .where(and(eq(s.progress.userId, user.id), eq(s.progress.kind, "lesson"))),
+    ]);
     if (ent) {
       hasFullAccess = true;
       activeEntitlement = ent;
     }
-
-    const progRows = await db
-      .select()
-      .from(s.progress)
-      .where(and(eq(s.progress.userId, user.id), eq(s.progress.kind, "lesson")));
     initialCompletedIds = progRows.map((r) => r.itemId);
   }
 

@@ -60,6 +60,7 @@ const nextConfig: NextConfig = {
     workerThreads: false,
     staticGenerationMaxConcurrency: 1,
     staticGenerationMinPagesPerWorker: 50,
+    optimizePackageImports: ["lucide-react"],
   },
   // PGlite ships WebAssembly + data files that must not be bundled.
   serverExternalPackages: ["@electric-sql/pglite"],

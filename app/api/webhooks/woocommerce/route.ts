@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
+import { invalidateCatalogCache } from "@/lib/db/queries";
 import { syncWooProducts, verifyWooWebhookSignature } from "@/lib/woocommerce";
 
 /**
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
   }
 
   const result = await syncWooProducts();
+  invalidateCatalogCache();
 
   revalidatePath("/");
   revalidatePath("/shop");

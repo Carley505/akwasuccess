@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { BookOpen, FileDown } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { getDb, schema as s } from "@/lib/db";
@@ -44,7 +44,11 @@ export default async function AccountLibraryPage() {
     );
   }
 
-  await syncUserWooOrders(user).catch(() => {});
+  if (!user.wooCustomerId) {
+    await syncUserWooOrders(user).catch(() => {});
+  } else {
+    void syncUserWooOrders(user).catch(() => {});
+  }
 
   const db = await getDb();
   const ents = await db
@@ -52,6 +56,23 @@ export default async function AccountLibraryPage() {
     .from(s.entitlements)
     .where(and(eq(s.entitlements.userId, user.id), isNull(s.entitlements.revokedAt)))
     .orderBy(desc(s.entitlements.createdAt));
+
+  const entProductIds = Array.from(new Set(ents.map((e) => e.productId)));
+  const [entProducts, entFiles] =
+    entProductIds.length > 0
+      ? await Promise.all([
+          db.select().from(s.products).where(inArray(s.products.id, entProductIds)),
+          db.select().from(s.productFiles).where(inArray(s.productFiles.productId, entProductIds)),
+        ])
+      : [[], []];
+
+  const productById = new Map(entProducts.map((p) => [p.id, p]));
+  const fileByProductId = new Map<string, s.ProductFile>();
+  for (const f of entFiles) {
+    if (!fileByProductId.has(f.productId)) {
+      fileByProductId.set(f.productId, f);
+    }
+  }
 
   const items: {
     entitlementId: string;
@@ -61,12 +82,9 @@ export default async function AccountLibraryPage() {
   }[] = [];
 
   for (const ent of ents) {
-    const [prod] = await db.select().from(s.products).where(eq(s.products.id, ent.productId));
+    const prod = productById.get(ent.productId);
     if (!prod) continue;
-    const [file] = await db
-      .select()
-      .from(s.productFiles)
-      .where(eq(s.productFiles.productId, prod.id));
+    const file = fileByProductId.get(prod.id);
 
     const token = file
       ? await createSignedDownloadToken({
