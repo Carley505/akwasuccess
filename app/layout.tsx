@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Header } from "@/components/layout/Header";
+import { PromoMarquee } from "@/components/layout/PromoMarquee";
 import { Footer } from "@/components/layout/Footer";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
 
         <Header />
+        <PromoMarquee />
 
         <main id="main-content" className="w-full max-w-full min-w-0 flex-1 overflow-x-clip">
           {children}

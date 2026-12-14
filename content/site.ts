@@ -56,6 +56,13 @@ export const site = {
   ],
   /** Shown in a slim bar above the header when non-empty. */
   announcement: "",
+  /** Bold left-to-right scrolling advertisement banner displayed below the header. */
+  promoBanner: {
+    enabled: true,
+    text: "WHO WANTS TO BE A MILLIONAIRE? DO YOU WANT TO BE A MILLIONAIRE?",
+    ctaLabel: "CONTACT US FOR THE SECRET!",
+    href: "/contact",
+  },
   /** YouTube video ID for the inline click-to-play founder video facade. */
   founderVideoId: "xmsDsNXYN4w",
 } as const;

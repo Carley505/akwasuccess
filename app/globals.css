@@ -512,6 +512,59 @@
   }
 }
 
+/* Smooth infinite left-to-right advertisement marquee */
+@keyframes promo-marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.promo-marquee-track {
+  animation: promo-marquee-ltr 42s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.promo-marquee:hover .promo-marquee-track,
+.promo-marquee:focus-within .promo-marquee-track,
+.promo-marquee[data-paused="true"] .promo-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    width: 100%;
+    justify-content: center;
+  }
+  .promo-marquee-clone,
+  .promo-marquee-item[aria-hidden="true"],
+  .promo-marquee-toggle {
+    display: none !important;
+  }
+  .promo-marquee-group {
+    width: 100%;
+    justify-content: center;
+  }
+  .promo-marquee-item {
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-inline: 1rem;
+  }
+  .promo-marquee > div {
+    padding-right: 0;
+  }
+  .promo-marquee > div > span[aria-hidden] {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
