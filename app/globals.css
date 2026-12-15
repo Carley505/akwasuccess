@@ -539,11 +539,7 @@
 }
 
 .promo-dollar-float {
-  animation: promo-dollar-float 2.4s ease-in-out infinite;
-}
-
-.promo-dollar-float-delay {
-  animation-delay: -1.2s;
+  animation: promo-dollar-float 2.6s ease-in-out infinite;
 }
 
 .promo-marquee:hover .promo-marquee-track,
