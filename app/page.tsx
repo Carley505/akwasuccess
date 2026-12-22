@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, CheckCircle2, FileDown, ShieldCheck, Wrench, Brie
 import { categories } from "@/content/categories";
 import { customerJourney, learningPaths } from "@/content/paths";
 import { homeFaqs } from "@/content/faqs";
-import { site } from "@/content/site";
+import { disclaimers, site } from "@/content/site";
 import { Section, SectionHeading } from "@/components/ui/Layout";
 import { LinkButton } from "@/components/ui/Button";
 import { TrustRow } from "@/components/ui/Trust";
@@ -95,6 +95,61 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 1b. Featured Spotlight (Sidra Chain & Pi Network) */}
+      <section
+        aria-labelledby="spotlight-heading"
+        className="on-dark border-gold-500 w-full max-w-full overflow-x-clip border-b-2 bg-green-900 py-8 text-white sm:py-10 md:py-12"
+      >
+        <div className="container-site grid items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-5">
+            <Link
+              href="/contact"
+              aria-label="Learn more about Sidra Chain and Pi Network — contact Akwasuccess"
+              className="border-gold-500 mx-auto block w-full max-w-[300px] overflow-hidden rounded-2xl border-2 shadow-[0_14px_38px_rgba(0,0,0,0.45)] transition-transform duration-200 hover:scale-[1.015] sm:max-w-[360px] lg:max-w-[380px]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/sidra-pi-spotlight.webp"
+                alt="Sidra Chain and Pi Network — $ Dollars Featured Spotlight"
+                width={640}
+                height={640}
+                decoding="async"
+                className="block aspect-square h-auto w-full object-cover"
+              />
+            </Link>
+          </div>
+
+          <div className="min-w-0 space-y-4 text-center lg:col-span-7 lg:text-left">
+            <p className="text-xs font-bold tracking-wider text-[#f2cf6b] uppercase sm:text-sm">
+              Featured Spotlight • Digital Economy
+            </p>
+            <h2 id="spotlight-heading" className="text-2xl font-bold text-white md:text-3xl">
+              Explore Sidra Chain &amp; Pi Network with Akwasuccess
+            </h2>
+            <p className="mx-auto max-w-xl text-base text-white/90 lg:mx-0">
+              Curious about Sidra Chain, Pi Network, and digital assets? Reach out to us directly
+              for beginner-friendly guidance, wallet security fundamentals, and educational
+              consulting.
+            </p>
+            <div className="flex flex-col justify-center gap-3 pt-1 sm:flex-row sm:flex-wrap lg:justify-start">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#f2cf6b] px-6 py-3 text-base font-bold text-[#08472a] no-underline transition-colors hover:bg-[#f7dc8a] sm:min-h-14 sm:px-7 sm:text-lg"
+              >
+                <span>Contact us for details</span>
+                <ArrowRight className="size-5 shrink-0" aria-hidden />
+              </Link>
+              <LinkButton href="/shop/crypto" variant="gold" size="lg">
+                Explore Crypto guides
+              </LinkButton>
+            </div>
+            <p className="mx-auto max-w-xl pt-1 text-xs text-white/75 lg:mx-0">
+              {disclaimers.crypto}
+            </p>
           </div>
         </div>
       </section>
