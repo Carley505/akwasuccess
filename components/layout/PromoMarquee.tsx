@@ -60,9 +60,8 @@ function MarqueeContent({ ariaHidden = false }: { ariaHidden?: boolean }) {
 /**
  * Full-width bold advertisement marquee positioned directly below the sticky header.
  * Moves continuously and smoothly from left to right (GPU-composited transform),
- * accompanied by a fanned stack of real miniature US $100 banknotes, pauses on
- * hover/focus or via the accessible pause toggle, and falls back to a static
- * centered banner when `prefers-reduced-motion: reduce` is enabled.
+ * accompanied by a fanned stack of real miniature US $100 banknotes, and pauses
+ * on hover/focus or via the always-visible accessible pause toggle.
  */
 export function PromoMarquee() {
   const pathname = usePathname();

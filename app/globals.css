@@ -551,41 +551,6 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .promo-marquee-track {
-    animation: none !important;
-    transform: none !important;
-    width: 100%;
-    justify-content: center;
-  }
-  .promo-dollar-float {
-    animation: none !important;
-    transform: none !important;
-  }
-  .promo-marquee-clone,
-  .promo-marquee-item[aria-hidden="true"],
-  .promo-marquee-toggle {
-    display: none !important;
-  }
-  .promo-marquee-group {
-    width: 100%;
-    justify-content: center;
-  }
-  .promo-marquee-item {
-    white-space: normal;
-    text-align: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding-inline: 1rem;
-  }
-  .promo-marquee > div {
-    padding-right: 0;
-  }
-  .promo-marquee > div > span[aria-hidden] {
-    display: none;
-  }
-}
-
 /* Gentle continuous dollar-bill drift inside the home hero */
 @keyframes dollar-rain-fall {
   0% {
@@ -636,14 +601,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dollar-rain-layer,
-  .dollar-rain-toggle {
-    display: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.promo-marquee-track):not(.promo-dollar-float):not(.dollar-rain-drop):not(.dollar-rain-sway),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

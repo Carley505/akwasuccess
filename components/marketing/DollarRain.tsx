@@ -46,8 +46,8 @@ type BillStyle = CSSProperties & {
 /**
  * Gentle continuous drift of 14 miniature realistic US $100 banknotes behind the
  * home page hero content. Pure GPU-composited CSS animations (no JS loop),
- * pointer-events: none so links/buttons underneath stay clickable, includes an
- * accessible Pause/Resume toggle (WCAG 2.2.2), and hides under reduced motion.
+ * pointer-events: none so links/buttons underneath stay clickable, and includes
+ * an always-visible accessible Pause/Resume toggle (WCAG 2.2.2).
  */
 export function DollarRain() {
   const [paused, setPaused] = useState(false);
