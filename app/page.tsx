@@ -11,6 +11,7 @@ import { CategoryCard } from "@/components/ui/CategoryCard";
 import { BookMockup } from "@/components/product/BookMockup";
 import { ProductCard } from "@/components/product/ProductCard";
 import { FounderVideo } from "@/components/marketing/FounderVideo";
+import { DollarRain } from "@/components/marketing/DollarRain";
 import { LearningPath } from "@/components/marketing/LearningPath";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
 import { Accordion } from "@/components/ui/Accordion";
@@ -38,9 +39,19 @@ export default async function HomePage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="bg-surface-2 border-line w-full max-w-full overflow-x-clip border-b py-10 sm:py-12 md:py-20">
-        <div className="container-site grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
-          <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
+      <section className="bg-surface-2 border-line relative w-full max-w-full overflow-hidden border-b py-10 pb-16 sm:py-12 sm:pb-16 md:py-20">
+        <DollarRain />
+        <div className="container-site relative z-10 grid items-center gap-8 sm:gap-10 lg:grid-cols-12">
+          <div className="relative isolate min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
+            {/* Soft borderless halo keeps hero text WCAG AA crisp over drifting bills */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-6 -inset-y-5 -z-10"
+              style={{
+                background:
+                  "radial-gradient(ellipse at 45% 50%, color-mix(in srgb, var(--surface-2) 94%, transparent) 48%, color-mix(in srgb, var(--surface-2) 72%, transparent) 72%, transparent 100%)",
+              }}
+            />
             <p className="text-gold-text text-xs font-bold tracking-wider uppercase sm:text-sm">
               {site.name} • {site.tagline}
             </p>

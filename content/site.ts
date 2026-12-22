@@ -63,6 +63,10 @@ export const site = {
     ctaLabel: "CONTACT US FOR THE SECRET!",
     href: "/contact",
   },
+  /** Gentle falling US $100 banknote drift behind the home page hero. */
+  dollarRain: {
+    enabled: true,
+  },
   /** YouTube video ID for the inline click-to-play founder video facade. */
   founderVideoId: "xmsDsNXYN4w",
 } as const;

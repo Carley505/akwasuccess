@@ -586,6 +586,62 @@
   }
 }
 
+/* Gentle continuous dollar-bill drift inside the home hero */
+@keyframes dollar-rain-fall {
+  0% {
+    transform: translate3d(0, 0%, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dollar-rain-sway {
+  from {
+    transform: translate3d(calc(var(--sway-x, 16px) * -1), 0, 0) rotate(var(--rot, -14deg));
+  }
+  to {
+    transform: translate3d(var(--sway-x, 16px), 0, 0) rotate(calc(var(--rot, 14deg) * -1));
+  }
+}
+
+.dollar-rain-drop {
+  animation-name: dollar-rain-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.dollar-rain-sway {
+  animation-name: dollar-rain-sway;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.dollar-rain-layer[data-paused="true"] .dollar-rain-drop,
+.dollar-rain-layer[data-paused="true"] .dollar-rain-sway {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dollar-rain-layer,
+  .dollar-rain-toggle {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
