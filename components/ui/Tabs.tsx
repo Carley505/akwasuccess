@@ -59,7 +59,7 @@ export function Tabs({
                 role="tab"
                 id={`tab-${item.id}`}
                 aria-selected={selected}
-                aria-controls={`panel-${item.id}`}
+                aria-controls={`section-${item.id}`}
                 tabIndex={selected ? 0 : -1}
                 type="button"
                 onClick={() => setActive(item.id)}
@@ -138,13 +138,20 @@ export function Tabs({
           );
         })}
       </div>
-      {items.map((item) =>
-        item.id === active ? (
-          <div key={item.id} id={`panel-${item.id}`} role="tabpanel" aria-labelledby={`tab-${item.id}`}>
+      {items.map((item) => {
+        const selected = item.id === active;
+        return (
+          <div
+            key={item.id}
+            id={`panel-${item.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${item.id}`}
+            hidden={!selected}
+          >
             {item.content}
           </div>
-        ) : null,
-      )}
+        );
+      })}
     </div>
   );
 }

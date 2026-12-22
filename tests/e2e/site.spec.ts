@@ -40,8 +40,11 @@ test.describe("Responsive & Accessibility checks", () => {
         await page.goto(route);
         await page.evaluate((t) => {
           window.localStorage.setItem("akwa:theme", t);
-          document.documentElement.setAttribute("data-theme", t);
         }, theme);
+        await page.reload();
+        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+        // Let any 150ms hydration/color transitions settle before axe samples computed colors.
+        await page.waitForTimeout(300);
         const results = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
           .analyze();
