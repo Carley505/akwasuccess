@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SHOW_SAMPLE_DATA: "true"
+      ALLOW_PAYMENT_SANDBOX: "true"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,7 +32,8 @@ jobs:
       - name: Build production Next.js app
         run: npm run build
 
-      - name: Install Playwright Chromium & run E2E + axe accessibility suite
-        run: |
-          npx playwright install --with-deps chromium
-          npm run test:e2e
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E + axe accessibility suite
+        run: npm run test:e2e
