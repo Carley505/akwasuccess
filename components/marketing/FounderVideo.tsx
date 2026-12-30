@@ -20,12 +20,12 @@ export function FounderVideo({
   const posterUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
 
   return (
-    <div className="card bg-surface-2 flex flex-col items-center p-4 text-center sm:p-5">
+    <div className="card bg-surface-2 flex h-full flex-col items-center p-4 text-center sm:p-5">
       <div className="border-line relative mx-auto aspect-[9/16] w-full max-w-[240px] overflow-hidden rounded-lg border bg-black shadow-[var(--shadow-soft)]">
         {playing ? (
           <iframe
             src={embedUrl}
-            title={`${title} — Video introduction`}
+            title={`${title} — Video player`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
             className="h-full w-full border-0"
@@ -43,7 +43,7 @@ export function FounderVideo({
               alt={`${title} video thumbnail`}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
+              className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-105"
             />
             <div
               aria-hidden
@@ -52,7 +52,7 @@ export function FounderVideo({
             <span className="bg-primary text-primary-fg ring-gold-500/80 relative z-10 grid size-14 place-items-center rounded-full shadow-lg ring-2 transition-transform duration-200 group-hover:scale-110">
               <Play className="ml-0.5 size-6 fill-current" aria-hidden />
             </span>
-            <span className="relative z-10 mt-2.5 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold tracking-wide text-white">
+            <span className="relative z-10 mt-2.5 rounded-full bg-black/80 px-3 py-1 text-xs font-semibold tracking-wide text-white">
               Play video on site
             </span>
           </button>

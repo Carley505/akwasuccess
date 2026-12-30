@@ -7,7 +7,10 @@ import { PageHeader, Section, SectionHeading } from "@/components/ui/Layout";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge, LevelBadge } from "@/components/ui/Badge";
 import { LearningPath } from "@/components/marketing/LearningPath";
+import { FounderVideo } from "@/components/marketing/FounderVideo";
 import { NewsletterForm } from "@/components/marketing/NewsletterForm";
+import { LinkButton } from "@/components/ui/Button";
+import { site } from "@/content/site";
 import { getArticles } from "@/lib/db/queries";
 import { formatDate, readingTime } from "@/lib/utils";
 
@@ -182,6 +185,40 @@ export default async function LearnHubPage({ searchParams }: { searchParams: Sea
           {learningPaths.map((p) => (
             <LearningPath key={p.slug} path={p} interactive />
           ))}
+        </div>
+      </Section>
+
+      {/* Quick video explainer */}
+      <Section labelledBy="learn-video-heading">
+        <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-4">
+            <FounderVideo
+              videoId={site.cryptoExplainerVideoId}
+              title="What is Blockchain Cryptocurrency?"
+              subtitle="Quick Crypto & Blockchain Explainer • Godwin Jones"
+            />
+          </div>
+          <div className="min-w-0 space-y-4 lg:col-span-8">
+            <p className="text-gold-text text-sm font-bold tracking-wider uppercase">
+              Watch &amp; Learn • Short Explainer
+            </p>
+            <h2 id="learn-video-heading" className="gold-rule text-2xl">
+              What is Blockchain Cryptocurrency?
+            </h2>
+            <p className="text-muted">
+              Prefer a quick visual overview before reading? Watch our short explainer on how
+              blockchain and cryptocurrency work, then explore our step-by-step beginner guides and
+              practical eBooks at your own pace.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <LinkButton href="/learn?category=crypto" size="sm">
+                Read crypto guides
+              </LinkButton>
+              <LinkButton href="/shop/crypto" variant="secondary" size="sm">
+                Browse Crypto eBooks
+              </LinkButton>
+            </div>
+          </div>
         </div>
       </Section>
 

@@ -69,6 +69,21 @@ export const site = {
   },
   /** YouTube video ID for the inline click-to-play founder video facade. */
   founderVideoId: "xmsDsNXYN4w",
+  /** YouTube video ID for the "What is Blockchain Cryptocurrency?" Short. */
+  cryptoExplainerVideoId: "cjbab3v4_4g",
+  /** Featured click-to-play videos shown on the home page. */
+  featuredVideos: [
+    {
+      id: "xmsDsNXYN4w",
+      title: "Founder, Akwasuccess",
+      subtitle: "Technical & Financial Educator • Global Online Platform",
+    },
+    {
+      id: "cjbab3v4_4g",
+      title: "What is Blockchain Cryptocurrency?",
+      subtitle: "Quick Crypto & Blockchain Explainer • Godwin Jones",
+    },
+  ],
 } as const;
 
 export const disclaimers = {

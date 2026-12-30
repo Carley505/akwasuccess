@@ -265,14 +265,21 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* 7. About snippet */}
+      {/* 7. About snippet & featured videos */}
       <Section labelledBy="about-snippet-heading">
         <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-4">
-            <FounderVideo />
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+            {site.featuredVideos.map((video) => (
+              <FounderVideo
+                key={video.id}
+                videoId={video.id}
+                title={video.title}
+                subtitle={video.subtitle}
+              />
+            ))}
           </div>
 
-          <div className="space-y-4 lg:col-span-8">
+          <div className="min-w-0 space-y-4 lg:col-span-6">
             <p className="text-gold-text text-sm font-bold tracking-wider uppercase">
               About the teacher
             </p>
